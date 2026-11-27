@@ -1,0 +1,24 @@
+{
+  "name": "edu-node-sdk",
+  "version": "1.0.0",
+  "description": "API Gateway for EduDigiKagadPatra Blockchain (One User One Wallet)",
+  "main": "server.js",
+  "scripts": {
+    "pm2-start": "pm2 start server.js --name edu-node-sdk",
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@hyperledger/fabric-gateway": "^1.13.0",
+    "axios": "^1.21.1",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "fabric-ca-client": "^2.2.20",
+    "fabric-network": "^2.2.20",
+    "formdata": "^0.10.4",
+    "uuid": "^14.0.0"
+  }
+}

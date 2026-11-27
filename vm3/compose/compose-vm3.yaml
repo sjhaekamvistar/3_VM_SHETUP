@@ -1,0 +1,97 @@
+networks:
+  test:
+    external: true
+    name: fabric_test
+
+services:
+  orderer3:
+    container_name: orderer3.example.com
+    image: hyperledger/fabric-orderer:2.5
+
+    extra_hosts:
+      - "peer0.org1.example.com:16.192.57.7"
+      - "orderer1.example.com:16.192.57.7"
+      - "peer1.org1.example.com:13.61.24.4"
+      - "orderer2.example.com:13.61.24.4"
+      - "peer2.org1.example.com:51.21.171.127"
+      - "orderer3.example.com:51.21.171.127"
+
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=9050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:9053
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_FILELEDGER_LOCATION=/var/hyperledger/production/orderer
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+    ports:
+      - "9050:9050"
+      - "127.0.0.1:9053:9053"
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - ../organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp:/var/hyperledger/orderer/msp:ro
+      - ../organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls:/var/hyperledger/orderer/tls:ro
+      - orderer3_data:/var/hyperledger/production/orderer
+    networks:
+      - test
+
+  peer2:
+    container_name: peer2.org1.example.com
+    image: hyperledger/fabric-peer:2.5
+
+    extra_hosts:
+      - "peer0.org1.example.com:16.192.57.7"
+      - "orderer1.example.com:16.192.57.7"
+      - "peer1.org1.example.com:13.61.24.4"
+      - "orderer2.example.com:13.61.24.4"
+      - "peer2.org1.example.com:51.21.171.127"
+      - "orderer3.example.com:51.21.171.127"
+
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer2.org1.example.com
+      - CORE_PEER_ADDRESS=peer2.org1.example.com:9051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:9051
+      - CORE_PEER_LOCALMSPID=Org1MSP
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer2.org1.example.com:9051
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.org1.example.com:7051 peer1.org1.example.com:8051
+      - CORE_PEER_GOSSIP_USELEADERELECTION=true
+      - CORE_PEER_GOSSIP_ORGLEADER=false
+      - CORE_PEER_GOSSIP_ENDPOINT=peer2.org1.example.com:9051
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:9052
+      - CORE_PEER_CHAINCODEADDRESS=peer2.org1.example.com:9052
+      - CORE_LEDGER_STATE_STATEDATABASE=goleveldb
+      - CORE_OPERATIONS_LISTENADDRESS=0.0.0.0:9444
+      - CORE_PEER_GOSSIP_STATE_ENABLED=true
+    ports:
+      - "9051:9051"
+      - "127.0.0.1:9444:9444"
+    volumes:
+      - ../organizations/peerOrganizations/org1.example.com/peers/peer2.org1.example.com/msp:/etc/hyperledger/fabric/msp:ro
+      - ../organizations/peerOrganizations/org1.example.com/peers/peer2.org1.example.com/tls:/etc/hyperledger/fabric/tls:ro
+      - peer2_data:/var/hyperledger/production
+    networks:
+      - test
+
+volumes:
+  orderer3_data:
+  peer2_data:
