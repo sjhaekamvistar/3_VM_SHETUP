@@ -1,0 +1,115 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "elliptic": {
+      "name": "elliptic",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1112030,
+          "name": "elliptic",
+          "dependency": "elliptic",
+          "title": "Elliptic Uses a Cryptographic Primitive with a Risky Implementation",
+          "url": "https://github.com/advisories/GHSA-848j-6mx2-7j84",
+          "severity": "low",
+          "cwe": [
+            "CWE-1240"
+          ],
+          "cvss": {
+            "score": 5.6,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+          },
+          "range": "<=6.6.1"
+        }
+      ],
+      "effects": [
+        "fabric-common"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/elliptic"
+      ],
+      "fixAvailable": {
+        "name": "fabric-network",
+        "version": "1.4.20",
+        "isSemVerMajor": true
+      }
+    },
+    "fabric-ca-client": {
+      "name": "fabric-ca-client",
+      "severity": "low",
+      "isDirect": true,
+      "via": [
+        "fabric-common"
+      ],
+      "effects": [],
+      "range": ">=1.4.21-snapshot.1",
+      "nodes": [
+        "node_modules/fabric-ca-client"
+      ],
+      "fixAvailable": {
+        "name": "fabric-ca-client",
+        "version": "1.4.20",
+        "isSemVerMajor": true
+      }
+    },
+    "fabric-common": {
+      "name": "fabric-common",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        "elliptic"
+      ],
+      "effects": [
+        "fabric-ca-client",
+        "fabric-network"
+      ],
+      "range": ">=1.4.21-snapshot.1",
+      "nodes": [
+        "node_modules/fabric-common"
+      ],
+      "fixAvailable": {
+        "name": "fabric-network",
+        "version": "1.4.20",
+        "isSemVerMajor": true
+      }
+    },
+    "fabric-network": {
+      "name": "fabric-network",
+      "severity": "low",
+      "isDirect": true,
+      "via": [
+        "fabric-common"
+      ],
+      "effects": [],
+      "range": ">=1.4.21-snapshot.1",
+      "nodes": [
+        "node_modules/fabric-network"
+      ],
+      "fixAvailable": {
+        "name": "fabric-network",
+        "version": "1.4.20",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 4,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 4
+    },
+    "dependencies": {
+      "prod": 153,
+      "dev": 0,
+      "optional": 2,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 154
+    }
+  }
+}

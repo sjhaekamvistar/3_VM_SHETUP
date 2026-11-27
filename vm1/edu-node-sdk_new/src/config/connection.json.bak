@@ -1,0 +1,106 @@
+{
+    "name": "certgen-network",
+    "version": "1.0.0",
+    "client": {
+        "organization": "Org1",
+        "connection": {
+            "timeout": {
+                "peer": {
+                    "endorser": "300"
+                }
+            }
+        }
+    },
+    "organizations": {
+        "Org1": {
+            "mspid": "Org1MSP",
+            "peers": [
+                "peer0.org1.example.com",
+                "peer1.org1.example.com",
+                "peer2.org1.example.com"
+            ],
+            "certificateAuthorities": [
+                "ca.org1.example.com"
+            ]
+        }
+    },
+    "peers": {
+        "peer0.org1.example.com": {
+            "url": "grpcs://localhost:7051",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIIClDCCAjugAwIBAgIUECgF+HgwGDaTVoc4d4j1n6kzVL4wCgYIKoZIzj0EAwIw\ngaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24xIDAeBgNVBAMT\nF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMB4XDTI2MTEyNTA1MDYwMFoXDTQxMTEy\nMTA1MDYwMFowgaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTEN\nMAsGA1UEBxMEUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVu\naXZlcnNpdHkxJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24x\nIDAeBgNVBAMTF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMFkwEwYHKoZIzj0CAQYI\nKoZIzj0DAQcDQgAEaUNTTaoIbb0zS2pyYPkrovmXGtOGs4XDM8kNZ9+aFBKWO3zQ\nHNuUJv39ln5IbtMIZBEEx1Iee4cMYhbEYM7NEaNFMEMwDgYDVR0PAQH/BAQDAgEG\nMBIGA1UdEwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFAQet4k5pAE5bDupKqlhmUBc\nBMnpMAoGCCqGSM49BAMCA0cAMEQCIB3wo8yYmcDb7xr2sx5SsfZIPXxNPq6SHU5s\nk1MxNqozAiAguEVgWEiZmpf4rDfdMilDVvN1TQ3+0uyb6H/8xQcCoQ==\n-----END CERTIFICATE-----"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.org1.example.com",
+                "hostnameOverride": "peer0.org1.example.com"
+            }
+        },
+        "peer1.org1.example.com": {
+            "url": "grpcs://peer1.org1.example.com:8051",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIIClDCCAjugAwIBAgIUECgF+HgwGDaTVoc4d4j1n6kzVL4wCgYIKoZIzj0EAwIw\ngaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24xIDAeBgNVBAMT\nF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMB4XDTI2MTEyNTA1MDYwMFoXDTQxMTEy\nMTA1MDYwMFowgaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTEN\nMAsGA1UEBxMEUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVu\naXZlcnNpdHkxJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24x\nIDAeBgNVBAMTF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMFkwEwYHKoZIzj0CAQYI\nKoZIzj0DAQcDQgAEaUNTTaoIbb0zS2pyYPkrovmXGtOGs4XDM8kNZ9+aFBKWO3zQ\nHNuUJv39ln5IbtMIZBEEx1Iee4cMYhbEYM7NEaNFMEMwDgYDVR0PAQH/BAQDAgEG\nMBIGA1UdEwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFAQet4k5pAE5bDupKqlhmUBc\nBMnpMAoGCCqGSM49BAMCA0cAMEQCIB3wo8yYmcDb7xr2sx5SsfZIPXxNPq6SHU5s\nk1MxNqozAiAguEVgWEiZmpf4rDfdMilDVvN1TQ3+0uyb6H/8xQcCoQ==\n-----END CERTIFICATE-----"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer1.org1.example.com",
+                "hostnameOverride": "peer1.org1.example.com"
+            }
+        },
+        "peer2.org1.example.com": {
+            "url": "grpcs://peer2.org1.example.com:9051",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIIClDCCAjugAwIBAgIUECgF+HgwGDaTVoc4d4j1n6kzVL4wCgYIKoZIzj0EAwIw\ngaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24xIDAeBgNVBAMT\nF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMB4XDTI2MTEyNTA1MDYwMFoXDTQxMTEy\nMTA1MDYwMFowgaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTEN\nMAsGA1UEBxMEUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVu\naXZlcnNpdHkxJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24x\nIDAeBgNVBAMTF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMFkwEwYHKoZIzj0CAQYI\nKoZIzj0DAQcDQgAEaUNTTaoIbb0zS2pyYPkrovmXGtOGs4XDM8kNZ9+aFBKWO3zQ\nHNuUJv39ln5IbtMIZBEEx1Iee4cMYhbEYM7NEaNFMEMwDgYDVR0PAQH/BAQDAgEG\nMBIGA1UdEwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFAQet4k5pAE5bDupKqlhmUBc\nBMnpMAoGCCqGSM49BAMCA0cAMEQCIB3wo8yYmcDb7xr2sx5SsfZIPXxNPq6SHU5s\nk1MxNqozAiAguEVgWEiZmpf4rDfdMilDVvN1TQ3+0uyb6H/8xQcCoQ==\n-----END CERTIFICATE-----"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer2.org1.example.com",
+                "hostnameOverride": "peer2.org1.example.com"
+            }
+        }
+    },
+    "certificateAuthorities": {
+        "ca.org1.example.com": {
+            "url": "https://localhost:7054",
+            "caName": "ca-org1",
+            "tlsCACerts": {
+                "pem": [
+                    "-----BEGIN CERTIFICATE-----\nMIIClDCCAjugAwIBAgIUECgF+HgwGDaTVoc4d4j1n6kzVL4wCgYIKoZIzj0EAwIw\ngaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24xIDAeBgNVBAMT\nF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMB4XDTI2MTEyNTA1MDYwMFoXDTQxMTEy\nMTA1MDYwMFowgaYxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTEN\nMAsGA1UEBxMEUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVu\naXZlcnNpdHkxJTAjBgNVBAsTHEJsb2NrY2hhaW4gUGVlciBPcmdhbml6YXRpb24x\nIDAeBgNVBAMTF2NhLm9yZzEudW5pcHVuZS5leGFtcGxlMFkwEwYHKoZIzj0CAQYI\nKoZIzj0DAQcDQgAEaUNTTaoIbb0zS2pyYPkrovmXGtOGs4XDM8kNZ9+aFBKWO3zQ\nHNuUJv39ln5IbtMIZBEEx1Iee4cMYhbEYM7NEaNFMEMwDgYDVR0PAQH/BAQDAgEG\nMBIGA1UdEwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFAQet4k5pAE5bDupKqlhmUBc\nBMnpMAoGCCqGSM49BAMCA0cAMEQCIB3wo8yYmcDb7xr2sx5SsfZIPXxNPq6SHU5s\nk1MxNqozAiAguEVgWEiZmpf4rDfdMilDVvN1TQ3+0uyb6H/8xQcCoQ==\n-----END CERTIFICATE-----"
+                ]
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        }
+    },
+    "orderers": {
+        "62.83.120.202:7050": {
+            "url": "grpcs://62.83.120.202:7050",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICmDCCAj+gAwIBAgIUfemOEAzkvfMZswKM2lpSCxxTqXUwCgYIKoZIzj0EAwIw\ngagxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJDAiBgNVBAsTG0Jsb2NrY2hhaW4gT3JkZXJpbmcgU2VydmljZTEjMCEGA1UEAxMa\nY2Eub3JkZXJlci51bmlwdW5lLmV4YW1wbGUwHhcNMjYxMTI1MDUwNjAwWhcNNDEx\nMTIxMDUwNjAwWjCBqDELMAkGA1UEBhMCSU4xFDASBgNVBAgTC01haGFyYXNodHJh\nMQ0wCwYDVQQHEwRQdW5lMSkwJwYDVQQKEyBTYXZpdHJpYmFpIFBodWxlIFB1bmUg\nVW5pdmVyc2l0eTEkMCIGA1UECxMbQmxvY2tjaGFpbiBPcmRlcmluZyBTZXJ2aWNl\nMSMwIQYDVQQDExpjYS5vcmRlcmVyLnVuaXB1bmUuZXhhbXBsZTBZMBMGByqGSM49\nAgEGCCqGSM49AwEHA0IABOtZ/zktZiMOgiBm+ZsVJ2cltnYt+wGLgGJSBFWg3iWC\n0AV/Covtvl7MXJrQsgciryc1APUbB3DdjUR4hWukr/6jRTBDMA4GA1UdDwEB/wQE\nAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBQzV63+RB/ecc/j7HbU\nzSgQxDNoIjAKBggqhkjOPQQDAgNHADBEAiAkxggQwE9BvazdsTXcCtqay8X9v1WF\nKXde3kdUl4sa0wIgRAD+fjblfDqayyNFiQt69ITrE6KY0prQstdF1keTLgA=\n-----END CERTIFICATE-----\n"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "orderer.example.com",
+                "hostnameOverride": "orderer.example.com"
+            }
+        },
+        "62.83.122.87:8050": {
+            "url": "grpcs://62.83.122.87:8050",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICmDCCAj+gAwIBAgIUfemOEAzkvfMZswKM2lpSCxxTqXUwCgYIKoZIzj0EAwIw\ngagxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJDAiBgNVBAsTG0Jsb2NrY2hhaW4gT3JkZXJpbmcgU2VydmljZTEjMCEGA1UEAxMa\nY2Eub3JkZXJlci51bmlwdW5lLmV4YW1wbGUwHhcNMjYxMTI1MDUwNjAwWhcNNDEx\nMTIxMDUwNjAwWjCBqDELMAkGA1UEBhMCSU4xFDASBgNVBAgTC01haGFyYXNodHJh\nMQ0wCwYDVQQHEwRQdW5lMSkwJwYDVQQKEyBTYXZpdHJpYmFpIFBodWxlIFB1bmUg\nVW5pdmVyc2l0eTEkMCIGA1UECxMbQmxvY2tjaGFpbiBPcmRlcmluZyBTZXJ2aWNl\nMSMwIQYDVQQDExpjYS5vcmRlcmVyLnVuaXB1bmUuZXhhbXBsZTBZMBMGByqGSM49\nAgEGCCqGSM49AwEHA0IABOtZ/zktZiMOgiBm+ZsVJ2cltnYt+wGLgGJSBFWg3iWC\n0AV/Covtvl7MXJrQsgciryc1APUbB3DdjUR4hWukr/6jRTBDMA4GA1UdDwEB/wQE\nAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBQzV63+RB/ecc/j7HbU\nzSgQxDNoIjAKBggqhkjOPQQDAgNHADBEAiAkxggQwE9BvazdsTXcCtqay8X9v1WF\nKXde3kdUl4sa0wIgRAD+fjblfDqayyNFiQt69ITrE6KY0prQstdF1keTLgA=\n-----END CERTIFICATE-----\n"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "orderer2.example.com",
+                "hostnameOverride": "orderer2.example.com"
+            }
+        },
+        "62.83.122.171:9050": {
+            "url": "grpcs://62.83.122.171:9050",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICmDCCAj+gAwIBAgIUfemOEAzkvfMZswKM2lpSCxxTqXUwCgYIKoZIzj0EAwIw\ngagxCzAJBgNVBAYTAklOMRQwEgYDVQQIEwtNYWhhcmFzaHRyYTENMAsGA1UEBxME\nUHVuZTEpMCcGA1UEChMgU2F2aXRyaWJhaSBQaHVsZSBQdW5lIFVuaXZlcnNpdHkx\nJDAiBgNVBAsTG0Jsb2NrY2hhaW4gT3JkZXJpbmcgU2VydmljZTEjMCEGA1UEAxMa\nY2Eub3JkZXJlci51bmlwdW5lLmV4YW1wbGUwHhcNMjYxMTI1MDUwNjAwWhcNNDEx\nMTIxMDUwNjAwWjCBqDELMAkGA1UEBhMCSU4xFDASBgNVBAgTC01haGFyYXNodHJh\nMQ0wCwYDVQQHEwRQdW5lMSkwJwYDVQQKEyBTYXZpdHJpYmFpIFBodWxlIFB1bmUg\nVW5pdmVyc2l0eTEkMCIGA1UECxMbQmxvY2tjaGFpbiBPcmRlcmluZyBTZXJ2aWNl\nMSMwIQYDVQQDExpjYS5vcmRlcmVyLnVuaXB1bmUuZXhhbXBsZTBZMBMGByqGSM49\nAgEGCCqGSM49AwEHA0IABOtZ/zktZiMOgiBm+ZsVJ2cltnYt+wGLgGJSBFWg3iWC\n0AV/Covtvl7MXJrQsgciryc1APUbB3DdjUR4hWukr/6jRTBDMA4GA1UdDwEB/wQE\nAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBQzV63+RB/ecc/j7HbU\nzSgQxDNoIjAKBggqhkjOPQQDAgNHADBEAiAkxggQwE9BvazdsTXcCtqay8X9v1WF\nKXde3kdUl4sa0wIgRAD+fjblfDqayyNFiQt69ITrE6KY0prQstdF1keTLgA=\n-----END CERTIFICATE-----\n"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "orderer3.example.com",
+                "hostnameOverride": "orderer3.example.com"
+            }
+        }
+    }
+}
+ 

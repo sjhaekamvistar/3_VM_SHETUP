@@ -1,0 +1,20 @@
+# Dependencies & env
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# Local SoftHSM2 / PKCS#11 tokens & test key artifacts
+softhsm_tokens/
+softhsm2.conf
+*.key
+*.p8
+*.der
+*.pfx
+*.p12
+
+# Logs & backups
+*.log
+*.backup
+.DS_Store
+Thumbs.db
